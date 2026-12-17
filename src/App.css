@@ -1,0 +1,181 @@
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: #09111f;
+  color: #edf3ff;
+  font-family: 'DM Sans', sans-serif;
+}
+
+.app { min-height: 100vh; }
+
+.topbar {
+  height: 75px;
+  padding: 0 7%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #253247;
+  background: #0c1728;
+}
+
+.brand {
+  font-family: 'Space Grotesk';
+  font-size: 23px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.brand span { margin-right: 8px; }
+.tagline { color: #9eafc8; font-size: 13px; }
+
+.container { max-width: 1150px; margin: auto; padding: 55px 24px; }
+
+.hero { margin-bottom: 38px; }
+.eyebrow { color: #62d9c0; font-size: 11px; letter-spacing: 3px; font-weight: 700; }
+
+h1 {
+  font: 700 53px/1.08 'Space Grotesk';
+  margin: 16px 0;
+}
+
+h1 span { color: #62d9c0; }
+.hero p, .subtext { color: #9eafc8; line-height: 1.6; }
+
+.dashboard {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 22px;
+  align-items: start;
+}
+
+.panel {
+  background: #111e31;
+  border: 1px solid #293a52;
+  border-radius: 16px;
+  padding: 25px;
+  margin-bottom: 20px;
+}
+
+h2 { font: 600 20px 'Space Grotesk'; margin: 0 0 7px; }
+.subtext { font-size: 13px; margin: 0 0 22px; }
+
+label { display: block; font-size: 12px; color: #bdcbe0; margin: 16px 0 8px; }
+
+input:not([type="range"]) {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #344760;
+  border-radius: 8px;
+  background: #0b1626;
+  color: white;
+  outline: none;
+  font: inherit;
+}
+
+input:focus { border-color: #62d9c0; }
+input[type="range"] { width: 100%; accent-color: #62d9c0; margin-top: 12px; }
+
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+
+.section-label {
+  margin-top: 26px;
+  color: #62d9c0;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+button {
+  width: 100%;
+  border: 0;
+  padding: 14px;
+  border-radius: 9px;
+  font-weight: 700;
+  font-size: 14px;
+  cursor: pointer;
+  margin-top: 22px;
+}
+
+button:disabled { opacity: .5; cursor: not-allowed; }
+.primary { background: #62d9c0; color: #091820; }
+.secondary { background: #233b54; color: #eaf4ff; border: 1px solid #45617c; }
+
+.panel-heading { display: flex; justify-content: space-between; gap: 12px; align-items: start; }
+
+.status {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 8px 11px;
+  border-radius: 20px;
+  white-space: nowrap;
+  background: #334155;
+}
+
+.status.safe { background: #164c42; color: #7af0cb; }
+.status.warning { background: #58421d; color: #ffdb82; }
+.status.at_risk { background: #612c38; color: #ff9aaa; }
+.status.pending { background: #334155; color: #cbd5e1; }
+
+.metric-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 26px; }
+
+.metric {
+  background: #0b1626;
+  padding: 18px;
+  border-radius: 10px;
+}
+
+.metric span { display: block; color: #9eafc8; font-size: 11px; }
+.metric strong { display: block; font: 600 25px 'Space Grotesk'; margin-top: 10px; }
+
+.risk-message { color: #d9e7f5; font-size: 14px; line-height: 1.6; margin-top: 20px; }
+
+.empty { padding: 35px 12px; text-align: center; color: #9eafc8; }
+.empty span { font-size: 35px; }
+.empty p { font-size: 13px; line-height: 1.6; }
+
+.range-labels { display: flex; justify-content: space-between; color: #8194ae; font-size: 11px; }
+
+.message {
+  padding: 13px 16px;
+  margin-bottom: 20px;
+  border: 1px solid #365c64;
+  background: #102b30;
+  border-radius: 8px;
+  color: #9ce9d8;
+  font-size: 13px;
+}
+
+.disclaimer { padding: 15px; border-left: 3px solid #62d9c0; background: #111e31; border-radius: 5px; }
+.disclaimer strong { font-size: 13px; }
+.disclaimer p { font-size: 12px; color: #9eafc8; line-height: 1.5; }
+
+footer { text-align: center; padding: 25px; color: #70829a; font-size: 10px; letter-spacing: 2px; }
+
+@media (max-width: 750px) {
+  .dashboard { grid-template-columns: 1fr; }
+  h1 { font-size: 40px; }
+  .tagline { display: none; }
+  .container { padding: 35px 16px; }
+}
+
+.error-message {
+  padding: 13px 16px;
+  margin-bottom: 20px;
+  border: 1px solid #9b4652;
+  background: #321c25;
+  border-radius: 8px;
+  color: #ffb0ba;
+  font-size: 13px;
+}
+
+.journey-info {
+  border-top: 1px solid #293a52;
+  margin-top: 20px;
+  padding-top: 12px;
+  font-size: 13px;
+  color: #bdcbe0;
+}

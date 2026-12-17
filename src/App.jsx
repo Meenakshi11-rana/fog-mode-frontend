@@ -1155,7 +1155,7 @@ function App() {
               className="theme-open-btn"
               onClick={() => setShowThemePicker(true)}
             >
-              🎨 Themes
+            Themes
             </button>
 
             <span className="live-indicator">

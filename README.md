@@ -1,16 +1,115 @@
-# React + Vite
+# 🌫️ Fog Mode – Smart Train Connection Risk Predictor
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+**A winter travel assistance application that helps railway passengers predict the risk of missing connecting trains due to delays caused by dense fog.**
 
-Currently, two official plugins are available:
+## 🌐 Live Application
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+https://fog-mode.amplify.app/
 
-## React Compiler
+## 🚆 Problem Statement
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+During winter, dense fog can disrupt railway schedules and cause train delays. Passengers travelling with connecting trains may miss their next train when their first train arrives late.
 
-## Expanding the ESLint configuration
+Without knowing the delay risk in advance, passengers can face unexpected travel disruptions and inconvenience.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## 💡 Our Solution
+
+Fog Mode helps passengers understand the risk of missing their connecting train.
+
+Users can enter their train journey details, simulate possible delays, and check whether their connecting train is safe or at risk.
+
+## ✨ Features
+
+- Create train journeys.
+- Enter first train arrival and connecting train departure times.
+- Calculate the interchange buffer.
+- Simulate train delays.
+- Assess connecting train risk.
+- Store journey details in a cloud database.
+- Access the application through a publicly hosted website.
+
+## 🛠️ Technology Stack
+
+### Frontend
+- React.js
+- Vite
+- CSS
+
+### Backend
+- Python
+- FastAPI
+- AWS Lambda
+
+### AWS Services
+- **AWS Amplify:** Frontend hosting and deployment.
+- **AWS Lambda:** Serverless backend execution.
+- **Amazon DynamoDB:** Journey data storage.
+- **AWS Lambda Function URL:** Backend API access.
+
+## ☁️ AWS Architecture
+
+1. Users access Fog Mode through the AWS Amplify-hosted frontend.
+2. The React application sends API requests to AWS Lambda.
+3. AWS Lambda runs the FastAPI backend.
+4. The backend calculates train connection risk based on journey timing and simulated delays.
+5. Journey information is stored in Amazon DynamoDB.
+6. The frontend displays the updated journey and risk status.
+
+## 📂 Project Structure
+
+```text
+fog-mode-frontend/
+│
+├── public/
+├── src/
+│   ├── App.jsx
+│   ├── App.css
+│   └── main.jsx
+│
+├── index.html
+├── package.json
+├── package-lock.json
+└── vite.config.js
+```
+
+## 🚀 Run Locally
+
+Clone the repository:
+
+```bash
+git clone https://github.com/Meenakshi11-rana/fog-mode-frontend.git
+```
+
+Navigate into the project:
+
+```bash
+cd fog-mode-frontend
+```
+
+Install dependencies:
+
+```bash
+npm install
+```
+
+Start the development server:
+
+```bash
+npm run dev
+```
+
+## 🔮 Future Enhancements
+
+- Integration with real-time railway information.
+- Live weather and fog condition integration.
+- AI-powered train delay predictions.
+- Passenger notifications and alternative journey suggestions.
+- Support for multiple connecting trains.
+
+## 🎯 Project Goal
+
+To make winter railway travel more predictable and less stressful by helping passengers anticipate connection risks before they miss their trains.
+
+---
+
+**Built for a winter-themed AWS hackathon.**

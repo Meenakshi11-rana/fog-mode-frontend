@@ -4,44 +4,18 @@ import "./App.css";
 import "./ThemePicker.css";
 
 // ==========================================
-// THEME ENGINE - 34 THEMES
+// THEME ENGINE - 8 THEMES
 // ==========================================
 
 const THEME_DATA = [
   ["Midnight", true, ["#152033", "#0B1220", "#0F1829"], "#EAF1FB", "#42C7DF", "#9D7BFF", "#A7C7E7", "#0B1220"],
   ["Daylight", false, ["#FFFFFF", "#F2F5FA", "#E4EAF4"], "#16202F", "#22B8CF", "#8295D8", "#64748B", "#16202F"],
- ["Light", false, ["#FFFFFF", "#F2F4F7", "#E3E7ED"], "#1F2937", "#42BBD4", "#8295D8", "#64748B", "#14161C"],
   ["Dark", true, ["#1D232A", "#191E24", "#15191E"], "#F1F5F9", "#6366F1", "#EC2F94", "#12C9B0", "#171A21"],
-  ["Cupcake", false, ["#FAF7F5", "#EFEAE6", "#E7E2DF"], "#291334", "#56D8CB", "#F7C3DE", "#FBD3A6", "#2A2A2A"],
-  ["Bumblebee", false, ["#FFFFFF", "#F5F5F4", "#E7E5E4"], "#1C1917", "#F5C000", "#F78A05", "#0A0A0A", "#4A443F"],
   ["Emerald", false, ["#FFFFFF", "#F3F4F6", "#E5E7EB"], "#333C4D", "#66CC8A", "#377CFB", "#F68067", "#333C4D"],
-  ["Corporate", false, ["#FFFFFF", "#F1F3F6", "#E1E5EB"], "#181A2A", "#0A7AC2", "#5F7390", "#0E9488", "#0B0B0B"],
   ["Synthwave", true, ["#1A103D", "#140C33", "#0E0826"], "#F9F7FD", "#F55FBF", "#5CCBF5", "#FF9C1A", "#3A22B8"],
-  ["Retro", false, ["#ECE0BC", "#E1D2A5", "#D2C08F"], "#282425", "#EF8C88", "#8FC2A6", "#CC8A00", "#5C5448"],
-  ["Cyberpunk", false, ["#FFF04A", "#F2E224", "#E3D31A"], "#14120A", "#FF5CAD", "#00D9F5", "#C77DFF", "#14173A"],
-  ["Valentine", false, ["#F7E1EE", "#EFD0E3", "#E3BAD4"], "#5A1A3A", "#E33D8D", "#A65CF0", "#58B8E6", "#7C1A4B"],
-  ["Halloween", true, ["#212121", "#1A1A1A", "#121212"], "#CDCDCD", "#FF8A00", "#8A00C8", "#4AAE00", "#2A1A0A"],
-  ["Garden", false, ["#E9E7E7", "#DEDCDC", "#D0CECE"], "#1A1717", "#E3076F", "#8C3F5C", "#5B7F67", "#2A2308"],
-  ["Forest", true, ["#171212", "#110D0D", "#0B0808"], "#E5E7EB", "#1EB854", "#1FB8A8", "#1DB88E", "#19362D"],
-  ["Aqua", true, ["#345DA7", "#2D5296", "#264785"], "#E6EFFF", "#1BE5F0", "#9672B3", "#FFE58A", "#0B1A6B"],
-  ["Lofi", false, ["#FFFFFF", "#F2F2F2", "#E6E6E6"], "#000000", "#0D0D0D", "#4D4D4D", "#262626", "#000000"],
-  ["Pastel", false, ["#FFFFFF", "#F9FAFB", "#EDEFF6"], "#2F3E5A", "#B59AF0", "#F6A6BB", "#7FD9B4", "#5B7090"],
-  ["Fantasy", false, ["#FFFFFF", "#F3F4F6", "#E5E7EB"], "#1F2937", "#6E0B75", "#007EBD", "#F8860D", "#1F2937"],
-  ["Wireframe", false, ["#FFFFFF", "#EFEFEF", "#DEDEDE"], "#000000", "#B8B8B8", "#B8B8B8", "#B8B8B8", "#EBEBEB"],
-  ["Black", true, ["#000000", "#0D0D0D", "#1A1919"], "#F5F5F5", "#373737", "#555555", "#777777", "#272626"],
-  ["Luxury", true, ["#09090B", "#171618", "#2E2D2F"], "#DCA54C", "#FFFFFF", "#152747", "#513448", "#331800"],
-  ["Dracula", true, ["#282A36", "#232530", "#1D1E29"], "#F8F8F2", "#FF79C6", "#BD93F9", "#FFB86C", "#414558"],
-  ["Cmyk", false, ["#FFFFFF", "#F3F4F6", "#E5E7EB"], "#1A1A1A", "#45AEEE", "#E8488A", "#FFF232", "#1A1A1A"],
-  ["Autumn", false, ["#F2EFED", "#E6E2DF", "#D8D3CF"], "#2B1D1A", "#8C0327", "#D85251", "#D59B6A", "#826A5C"],
-  ["Business", true, ["#202020", "#1C1C1C", "#181818"], "#F1F1F1", "#1C4E80", "#7C909A", "#EA6947", "#23282E"],
-  ["Acid", false, ["#FAFAFA", "#F0F0F0", "#E2E2E2"], "#111111", "#FF00F4", "#FF7400", "#CBFD03", "#17004D"],
-  ["Lemonade", false, ["#FFFFFF", "#F7FBE9", "#EBF2D3"], "#1C2100", "#519903", "#B8B800", "#E5CF00", "#353100"],
-  ["Night", true, ["#0F172A", "#0C1322", "#0A101C"], "#B5C2DA", "#38BDF8", "#818CF8", "#F471B5", "#1E293B"],
-  ["Coffee", true, ["#20161F", "#1B121A", "#160E15"], "#F1E2CF", "#DB924B", "#263E3F", "#10576D", "#120C12"],
-  ["Winter", false, ["#FFFFFF", "#F2F7FF", "#E3ECF8"], "#394E6A", "#047AFF", "#463AA2", "#C148AC", "#021431"],
-  ["Dim", true, ["#2A303C", "#242933", "#20252E"], "#B2CCD6", "#9FE88D", "#FF7D5C", "#C792E9", "#1C212B"],
   ["Nord", false, ["#ECEFF4", "#E5E9F0", "#D8DEE9"], "#2E3440", "#5E81AC", "#81A1C1", "#88C0D0", "#4C566A"],
   ["Sunset", true, ["#121C22", "#0E171E", "#091319"], "#E2E8F0", "#FF865B", "#FD6F9C", "#B387FA", "#1B262C"],
+  ["Luxury", true, ["#09090B", "#171618", "#2E2D2F"], "#DCA54C", "#FFFFFF", "#152747", "#513448", "#331800"],
 ];
 
 const DEFAULT_THEME = "Midnight";
@@ -83,20 +57,30 @@ function ThemePicker({ currentTheme, onSelect, onClose }) {
   });
 
   const surpriseMe = () => {
-    const choices = THEMES.filter((theme) => theme.name !== currentTheme);
-    const selected = choices[Math.floor(Math.random() * choices.length)];
+    const choices = THEMES.filter(
+      (theme) => theme.name !== currentTheme
+    );
+    const selected =
+      choices[Math.floor(Math.random() * choices.length)];
     onSelect(selected.name);
   };
 
   return (
     <div className="theme-overlay" onClick={onClose}>
-      <div className="theme-modal" onClick={(e) => e.stopPropagation()}>
+      <div
+        className="theme-modal"
+        onClick={(e) => e.stopPropagation()}
+      >
         <div className="theme-header">
           <div>
             <h2>Choose your theme</h2>
             <p>Personalize your Fog Mode dashboard.</p>
           </div>
-          <button className="theme-close" onClick={onClose} aria-label="Close themes">
+          <button
+            className="theme-close"
+            onClick={onClose}
+            aria-label="Close themes"
+          >
             ×
           </button>
         </div>
@@ -130,7 +114,10 @@ function ThemePicker({ currentTheme, onSelect, onClose }) {
             >
               <div className="theme-swatches">
                 {theme.swatches.map((color, index) => (
-                  <span key={index} style={{ background: color }} />
+                  <span
+                    key={index}
+                    style={{ background: color }}
+                  />
                 ))}
               </div>
               <span className="theme-name">{theme.name}</span>
@@ -144,7 +131,10 @@ function ThemePicker({ currentTheme, onSelect, onClose }) {
         <div className="theme-preview">
           <div className="preview-heading">
             <strong>Live preview</strong>
-            <span>{currentTheme} · {getTheme(currentTheme).dark ? "Dark" : "Light"}</span>
+            <span>
+              {currentTheme} ·{" "}
+              {getTheme(currentTheme).dark ? "Dark" : "Light"}
+            </span>
           </div>
 
           <div
@@ -157,7 +147,11 @@ function ThemePicker({ currentTheme, onSelect, onClose }) {
             <div className="preview-card">
               <strong>🌫 FOG MODE</strong>
               <p>Smart rail connection protection</p>
-              <span style={{ background: getTheme(currentTheme).primary }}>
+              <span
+                style={{
+                  background: getTheme(currentTheme).primary,
+                }}
+              >
                 Dashboard
               </span>
             </div>
@@ -178,8 +172,7 @@ function ThemePicker({ currentTheme, onSelect, onClose }) {
 // API CONFIGURATION
 // ==========================================
 
-const API =
-  "https://6mgxw46z7lbmum7e4o3qayy5xy0rnsso.lambda-url.ap-southeast-2.on.aws";
+const API = "http://127.0.0.1:8000";
 
 const initialForm = {
   passenger_name: "",
@@ -200,19 +193,55 @@ const initialForm = {
 // ==========================================
 
 function App() {
+  // ------------------------------------------
+  // AUTHENTICATION STATE
+  // ------------------------------------------
+
+  const [token, setToken] = useState(
+    () => localStorage.getItem("fog-mode-token") || ""
+  );
+
+  const [currentUser, setCurrentUser] = useState(() => {
+    try {
+      return JSON.parse(
+        localStorage.getItem("fog-mode-user") || "null"
+      );
+    } catch {
+      return null;
+    }
+  });
+
+  const [authMode, setAuthMode] = useState("login");
+  const [authName, setAuthName] = useState("");
+  const [authEmail, setAuthEmail] = useState("");
+  const [authPassword, setAuthPassword] = useState("");
+  const [authLoading, setAuthLoading] = useState(false);
+  const [authChecking, setAuthChecking] = useState(true);
+  const [authError, setAuthError] = useState("");
+
+  // ------------------------------------------
+  // APPLICATION STATE
+  // ------------------------------------------
+
   const [activeView, setActiveView] = useState("dashboard");
-  const [form, setForm] = useState(initialForm);
+
   const [journey, setJourney] = useState(null);
+  const [form, setForm] = useState(initialForm);
+  const [loading, setLoading] = useState(false);
   const [delay, setDelay] = useState(0);
   const [appliedDelay, setAppliedDelay] = useState(0);
-  const [loading, setLoading] = useState(false);
-  const [message, setMessage] = useState("");
   const [error, setError] = useState("");
+  const [message, setMessage] = useState("");
 
-  // Theme state
+  // ------------------------------------------
+  // THEME STATE
+  // ------------------------------------------
+
   const [themeName, setThemeName] = useState(() => {
     try {
-      return localStorage.getItem("fog-mode-theme") || DEFAULT_THEME;
+      return (
+        localStorage.getItem("fog-mode-theme") || DEFAULT_THEME
+      );
     } catch {
       return DEFAULT_THEME;
     }
@@ -228,35 +257,236 @@ function App() {
       // Continue if browser storage is unavailable.
     }
   }, [themeName]);
+
+  // ------------------------------------------
+  // AUTHENTICATION HEADERS
+  // ------------------------------------------
+
+  const authHeaders = (extraHeaders = {}) => ({
+    ...extraHeaders,
+    Authorization: `Bearer ${token}`,
+  });
+
+  // ------------------------------------------
+  // VERIFY SAVED SESSION
+  // ------------------------------------------
+
   useEffect(() => {
-  if (!journey?.journey_id) return;
+    let cancelled = false;
 
-  const sendHeartbeat = () => {
-    if (document.visibilityState !== "visible") return;
+    const verifySession = async () => {
+      if (!token) {
+        setCurrentUser(null);
+        setAuthChecking(false);
+        return;
+      }
 
-    fetch(
-      `${API}/api/journeys/${journey.journey_id}/heartbeat`,
-      { method: "POST" }
-    ).catch((err) => {
-      console.error("Heartbeat failed:", err);
-    });
+      try {
+        const response = await fetch(`${API}/api/auth/me`, {
+          headers: {
+            Authorization: `Bearer ${token}`,
+            Accept: "application/json",
+          },
+        });
+
+        if (!response.ok) {
+          throw new Error("Session expired");
+        }
+
+        const data = await response.json();
+
+        if (cancelled) return;
+
+        setCurrentUser(data.user);
+        localStorage.setItem(
+          "fog-mode-user",
+          JSON.stringify(data.user)
+        );
+      } catch {
+        if (cancelled) return;
+
+        localStorage.removeItem("fog-mode-token");
+        localStorage.removeItem("fog-mode-user");
+        setToken("");
+        setCurrentUser(null);
+      } finally {
+        if (!cancelled) {
+          setAuthChecking(false);
+        }
+      }
+    };
+
+    verifySession();
+
+    return () => {
+      cancelled = true;
+    };
+  }, [token]);
+
+  // ------------------------------------------
+  // SET DEFAULT PASSENGER NAME
+  // ------------------------------------------
+
+  useEffect(() => {
+    if (!currentUser?.name) return;
+
+    setForm((previous) => ({
+      ...previous,
+      passenger_name:
+        previous.passenger_name || currentUser.name,
+    }));
+  }, [currentUser]);
+
+  // ------------------------------------------
+  // HEARTBEAT
+  // ------------------------------------------
+
+  useEffect(() => {
+    if (!journey?.journey_id || !token) return;
+
+    const sendHeartbeat = () => {
+      if (document.visibilityState !== "visible") return;
+
+      fetch(
+        `${API}/api/journeys/${journey.journey_id}/heartbeat`,
+        {
+          method: "POST",
+          headers: authHeaders(),
+        }
+      ).catch((err) => {
+        console.error("Heartbeat failed:", err);
+      });
+    };
+
+    sendHeartbeat();
+
+    const interval = setInterval(
+      sendHeartbeat,
+      2 * 60 * 1000
+    );
+
+    document.addEventListener(
+      "visibilitychange",
+      sendHeartbeat
+    );
+
+    return () => {
+      clearInterval(interval);
+      document.removeEventListener(
+        "visibilitychange",
+        sendHeartbeat
+      );
+    };
+  }, [journey?.journey_id, token]);
+
+  // ------------------------------------------
+  // SAVE LOGIN SESSION
+  // ------------------------------------------
+
+  const saveSession = (data) => {
+    localStorage.setItem(
+      "fog-mode-token",
+      data.access_token
+    );
+
+    localStorage.setItem(
+      "fog-mode-user",
+      JSON.stringify(data.user)
+    );
+
+    setToken(data.access_token);
+    setCurrentUser(data.user);
+    setAuthError("");
+    setAuthPassword("");
   };
 
-  sendHeartbeat();
+  // ------------------------------------------
+  // LOGIN AND REGISTRATION
+  // ------------------------------------------
 
-  const interval = setInterval(sendHeartbeat, 2 * 60 * 1000);
+  const handleAuth = async (e) => {
+    e.preventDefault();
 
-  document.addEventListener("visibilitychange", sendHeartbeat);
+    setAuthLoading(true);
+    setAuthError("");
 
-  return () => {
-    clearInterval(interval);
-    document.removeEventListener("visibilitychange", sendHeartbeat);
+    try {
+      const endpoint =
+        authMode === "register"
+          ? "/api/auth/register"
+          : "/api/auth/login";
+
+      const payload =
+        authMode === "register"
+          ? {
+              name: authName.trim(),
+              email: authEmail.trim(),
+              password: authPassword,
+            }
+          : {
+              email: authEmail.trim(),
+              password: authPassword,
+            };
+
+      const response = await fetch(`${API}${endpoint}`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify(payload),
+      });
+
+      const data = await response.json();
+
+      if (!response.ok) {
+        throw new Error(
+          typeof data.detail === "string"
+            ? data.detail
+            : "Authentication failed."
+        );
+      }
+
+      saveSession(data);
+    } catch (err) {
+      setAuthError(
+        err.message || "Unable to connect to the server."
+      );
+    } finally {
+      setAuthLoading(false);
+    }
   };
-}, [journey?.journey_id]);
+
+  // ------------------------------------------
+  // LOGOUT
+  // ------------------------------------------
+
+  const logout = () => {
+    localStorage.removeItem("fog-mode-token");
+    localStorage.removeItem("fog-mode-user");
+
+    setToken("");
+    setCurrentUser(null);
+    setJourney(null);
+    setForm(initialForm);
+    setDelay(0);
+    setAppliedDelay(0);
+    setActiveView("dashboard");
+    setError("");
+    setMessage("");
+    setAuthError("");
+    setAuthPassword("");
+    setAuthName("");
+    setAuthEmail("");
+  };
+
+  // ------------------------------------------
+  // FORM HELPERS
+  // ------------------------------------------
 
   const update = (e) => {
-    setForm((prev) => ({
-      ...prev,
+    setForm((previous) => ({
+      ...previous,
       [e.target.name]: e.target.value,
     }));
   };
@@ -281,7 +511,12 @@ function App() {
     const data = await response.json();
 
     if (!response.ok) {
-      throw new Error(JSON.stringify(data.detail || data));
+      const detail = data.detail || data;
+      throw new Error(
+        typeof detail === "string"
+          ? detail
+          : JSON.stringify(detail)
+      );
     }
 
     return data;
@@ -299,14 +534,21 @@ function App() {
     setMessage("");
 
     try {
-      const arrival = new Date(form.first_scheduled_arrival);
-      const departure = new Date(form.second_scheduled_departure);
+      const arrival = new Date(
+        form.first_scheduled_arrival
+      );
+
+      const departure = new Date(
+        form.second_scheduled_departure
+      );
 
       if (
         !Number.isFinite(arrival.getTime()) ||
         !Number.isFinite(departure.getTime())
       ) {
-        throw new Error("Please enter valid journey dates and times.");
+        throw new Error(
+          "Please enter valid journey dates and times."
+        );
       }
 
       if (departure <= arrival) {
@@ -330,19 +572,25 @@ function App() {
           train_name: form.second_train_name,
           from_station: form.interchange_station,
           to_station: form.destination_station,
-          scheduled_departure: form.second_scheduled_departure,
+          scheduled_departure:
+            form.second_scheduled_departure,
         },
-        interchange_minutes: Number(form.interchange_buffer_minutes),
+        interchange_minutes: Number(
+          form.interchange_buffer_minutes
+        ),
       };
 
-      const response = await fetch(`${API}/api/journeys`, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Accept: "application/json",
-        },
-        body: JSON.stringify(payload),
-      });
+      const response = await fetch(
+        `${API}/api/journeys`,
+        {
+          method: "POST",
+          headers: authHeaders({
+            "Content-Type": "application/json",
+            Accept: "application/json",
+          }),
+          body: JSON.stringify(payload),
+        }
+      );
 
       const createdData = await readResponse(response);
 
@@ -354,11 +602,13 @@ function App() {
         `${API}/api/journeys/${createdData.journey_id}/simulate-delay`,
         {
           method: "POST",
-          headers: {
+          headers: authHeaders({
             "Content-Type": "application/json",
             Accept: "application/json",
-          },
-          body: JSON.stringify({ delay_minutes: 0 }),
+          }),
+          body: JSON.stringify({
+            delay_minutes: 0,
+          }),
         }
       );
 
@@ -367,7 +617,9 @@ function App() {
       setJourney(normalizeJourney(riskData));
       setDelay(0);
       setAppliedDelay(0);
-      setMessage("Your journey has been created successfully!");
+      setMessage(
+        "Your journey has been created successfully!"
+      );
       setActiveView("journey");
     } catch (err) {
       setError(err.message);
@@ -393,7 +645,9 @@ function App() {
       selectedDelay < 0 ||
       selectedDelay > 180
     ) {
-      setError("Enter a delay between 0 and 180 minutes.");
+      setError(
+        "Enter a delay between 0 and 180 minutes."
+      );
       return;
     }
 
@@ -406,10 +660,10 @@ function App() {
         `${API}/api/journeys/${journey.journey_id}/simulate-delay`,
         {
           method: "POST",
-          headers: {
+          headers: authHeaders({
             "Content-Type": "application/json",
             Accept: "application/json",
-          },
+          }),
           body: JSON.stringify({
             delay_minutes: selectedDelay,
           }),
@@ -432,7 +686,7 @@ function App() {
   };
 
   // ==========================================
-  // HELPERS
+  // DISPLAY HELPERS
   // ==========================================
 
   const status = journey?.risk_status || "PENDING";
@@ -462,7 +716,9 @@ function App() {
 
     const date = new Date(time);
 
-    if (Number.isNaN(date.getTime())) return "Not available";
+    if (Number.isNaN(date.getTime())) {
+      return "Not available";
+    }
 
     return date.toLocaleDateString([], {
       day: "numeric",
@@ -493,7 +749,9 @@ function App() {
     <>
       <section className="welcome-banner">
         <div className="welcome-copy">
-          <span className="eyebrow">WINTER TRAVEL INTELLIGENCE</span>
+          <span className="eyebrow">
+            WINTER TRAVEL INTELLIGENCE
+          </span>
           <h1>
             Stay ahead of
             <br />
@@ -512,16 +770,18 @@ function App() {
         </div>
 
         <div className="welcome-visual">
-  <div className="visual-caption">
-    <span>SMART CONNECTION PROTECTION</span>
-    <strong>Every connection matters.</strong>
-  </div>
-</div>
+          <div className="visual-caption">
+            <span>SMART CONNECTION PROTECTION</span>
+            <strong>Every connection matters.</strong>
+          </div>
+        </div>
       </section>
 
       <div className="section-heading">
         <div>
-          <span className="eyebrow">YOUR TRAVEL OVERVIEW</span>
+          <span className="eyebrow">
+            YOUR TRAVEL OVERVIEW
+          </span>
           <h2>Journey overview</h2>
         </div>
         <span className="live-indicator">
@@ -534,14 +794,18 @@ function App() {
           <span className="overview-icon">🚆</span>
           <span className="muted">Active journey</span>
           <strong>{journey ? "01" : "00"}</strong>
-          <small>{journey ? "Journey created" : "No journey yet"}</small>
+          <small>
+            {journey ? "Journey created" : "No journey yet"}
+          </small>
         </div>
 
         <div className="overview-card">
           <span className="overview-icon">◉</span>
           <span className="muted">Connection status</span>
           <strong className="status-word">
-            {journey ? status.replace("_", " ") : "Pending"}
+            {journey
+              ? status.replace("_", " ")
+              : "Pending"}
           </strong>
           <small>Based on latest assessment</small>
         </div>
@@ -549,7 +813,9 @@ function App() {
         <div className="overview-card">
           <span className="overview-icon">◷</span>
           <span className="muted">Applied delay</span>
-          <strong>{journey ? `${appliedDelay}m` : "—"}</strong>
+          <strong>
+            {journey ? `${appliedDelay}m` : "—"}
+          </strong>
           <small>Simulated delay</small>
         </div>
       </div>
@@ -642,14 +908,19 @@ function App() {
     <div className="form-layout">
       <div className="page-intro">
         <span className="eyebrow">NEW TRAVEL PLAN</span>
-        <h1>Let's plan your <span>journey.</span></h1>
+        <h1>
+          Let's plan your <span>journey.</span>
+        </h1>
         <p>
           Add your train details and we'll assess your connecting
           train risk.
         </p>
       </div>
 
-      <form className="panel journey-form" onSubmit={createJourney}>
+      <form
+        className="panel journey-form"
+        onSubmit={createJourney}
+      >
         <div className="form-section-title">
           <span className="form-icon">01</span>
           <div>
@@ -808,7 +1079,9 @@ function App() {
           type="submit"
           disabled={loading}
         >
-          {loading ? "Creating your journey..." : "Create journey →"}
+          {loading
+            ? "Creating your journey..."
+            : "Create journey →"}
         </button>
       </form>
     </div>
@@ -822,8 +1095,12 @@ function App() {
     <div className="content-page">
       <div className="page-intro">
         <span className="eyebrow">JOURNEY CONFIRMATION</span>
-        <h1>Your journey is <span>ready.</span></h1>
-        <p>Review your travel information and connection assessment.</p>
+        <h1>
+          Your journey is <span>ready.</span>
+        </h1>
+        <p>
+          Review your travel information and connection assessment.
+        </p>
       </div>
 
       {!journey ? (
@@ -842,8 +1119,12 @@ function App() {
         <>
           <div className="confirmation-banner">
             <div>
-              <span className="eyebrow">JOURNEY SUCCESSFULLY CREATED</span>
-              <h2>You're all set, {form.passenger_name}!</h2>
+              <span className="eyebrow">
+                JOURNEY SUCCESSFULLY CREATED
+              </span>
+              <h2>
+                You're all set, {form.passenger_name}!
+              </h2>
               <p>Your journey details have been submitted.</p>
             </div>
             <span className="confirmation-icon">✓</span>
@@ -884,13 +1165,19 @@ function App() {
           <div className="overview-grid">
             <div className="overview-card">
               <span className="muted">Predicted arrival</span>
-              <strong>{formatTime(journey.predicted_arrival)}</strong>
-              <small>{formatDate(journey.predicted_arrival)}</small>
+              <strong>
+                {formatTime(journey.predicted_arrival)}
+              </strong>
+              <small>
+                {formatDate(journey.predicted_arrival)}
+              </small>
             </div>
 
             <div className="overview-card">
               <span className="muted">Transfer slack</span>
-              <strong>{journey.transfer_slack_minutes ?? "—"} min</strong>
+              <strong>
+                {journey.transfer_slack_minutes ?? "—"} min
+              </strong>
               <small>Available connection time</small>
             </div>
 
@@ -906,7 +1193,9 @@ function App() {
 
             <div className="detail-row">
               <span>First train</span>
-              <strong>{form.first_train_number} · {form.first_train_name}</strong>
+              <strong>
+                {form.first_train_number} · {form.first_train_name}
+              </strong>
             </div>
 
             <div className="detail-row">
@@ -916,20 +1205,27 @@ function App() {
 
             <div className="detail-row">
               <span>Connecting train</span>
-              <strong>{form.second_train_number} · {form.second_train_name}</strong>
+              <strong>
+                {form.second_train_number} · {form.second_train_name}
+              </strong>
             </div>
 
             <div className="detail-row">
               <span>Interchange buffer</span>
-              <strong>{form.interchange_buffer_minutes} minutes</strong>
+              <strong>
+                {form.interchange_buffer_minutes} minutes
+              </strong>
             </div>
 
             <p className="risk-message">
-              {journey.risk_message || "Your connection assessment is available."}
+              {journey.risk_message ||
+                "Your connection assessment is available."}
             </p>
 
             {journey.alternative_service && (
-              <p className="subtext">{journey.alternative_service}</p>
+              <p className="subtext">
+                {journey.alternative_service}
+              </p>
             )}
           </div>
 
@@ -952,7 +1248,9 @@ function App() {
     <div className="content-page">
       <div className="page-intro">
         <span className="eyebrow">SCENARIO ANALYSIS</span>
-        <h1>What if your train <span>gets delayed?</span></h1>
+        <h1>
+          What if your train <span>gets delayed?</span>
+        </h1>
         <p>
           Explore different delay scenarios and understand their impact
           on your next connection.
@@ -974,7 +1272,9 @@ function App() {
       ) : (
         <div className="simulator-layout">
           <div className="panel simulator-panel">
-            <span className="eyebrow">DELAY CONTROL CENTRE</span>
+            <span className="eyebrow">
+              DELAY CONTROL CENTRE
+            </span>
             <h2>Run a delay simulation</h2>
             <p className="subtext">
               Select a delay between 0 and 180 minutes.
@@ -992,7 +1292,9 @@ function App() {
               max="180"
               step="1"
               value={delay}
-              onChange={(e) => setDelay(Number(e.target.value))}
+              onChange={(e) =>
+                setDelay(Number(e.target.value))
+              }
               disabled={loading}
             />
 
@@ -1012,7 +1314,9 @@ function App() {
                 value={delay}
                 onChange={(e) =>
                   setDelay(
-                    e.target.value === "" ? 0 : Number(e.target.value)
+                    e.target.value === ""
+                      ? 0
+                      : Number(e.target.value)
                   )
                 }
                 disabled={loading}
@@ -1041,21 +1345,30 @@ function App() {
               onClick={simulateDelay}
               disabled={loading}
             >
-              {loading ? "Calculating risk..." : "Run simulation →"}
+              {loading
+                ? "Calculating risk..."
+                : "Run simulation →"}
             </button>
 
             <p className="last-delay">
-              Last applied delay: <strong>{appliedDelay} minutes</strong>
+              Last applied delay:{" "}
+              <strong>{appliedDelay} minutes</strong>
             </p>
           </div>
 
           <div className="panel result-panel">
-            <span className="eyebrow">LIVE RISK ASSESSMENT</span>
+            <span className="eyebrow">
+              LIVE RISK ASSESSMENT
+            </span>
             <h2>Connection status</h2>
 
             <div className={`risk-result ${statusClass()}`}>
               <span className="risk-symbol">
-                {status === "SAFE" ? "✓" : status === "AT_RISK" ? "!" : "◉"}
+                {status === "SAFE"
+                  ? "✓"
+                  : status === "AT_RISK"
+                    ? "!"
+                    : "◉"}
               </span>
               <strong>{status.replace("_", " ")}</strong>
               <small>Current assessment</small>
@@ -1064,12 +1377,16 @@ function App() {
             <div className="metric-grid">
               <div className="metric">
                 <span>Predicted arrival</span>
-                <strong>{formatTime(journey.predicted_arrival)}</strong>
+                <strong>
+                  {formatTime(journey.predicted_arrival)}
+                </strong>
               </div>
 
               <div className="metric">
                 <span>Transfer slack</span>
-                <strong>{journey.transfer_slack_minutes ?? "—"} min</strong>
+                <strong>
+                  {journey.transfer_slack_minutes ?? "—"} min
+                </strong>
               </div>
             </div>
 
@@ -1079,14 +1396,16 @@ function App() {
             </p>
 
             {journey.alternative_service && (
-              <p className="subtext">{journey.alternative_service}</p>
+              <p className="subtext">
+                {journey.alternative_service}
+              </p>
             )}
 
             <div className="simulation-note">
               <strong>How it works</strong>
               <p>
-                The selected delay is sent to the backend, which recalculates
-                the predicted arrival and connection risk.
+                The selected delay is sent to the backend, which
+                recalculates the predicted arrival and connection risk.
               </p>
             </div>
           </div>
@@ -1094,6 +1413,170 @@ function App() {
       )}
     </div>
   );
+
+  // ==========================================
+  // AUTHENTICATION SCREEN
+  // ==========================================
+
+  if (authChecking) {
+    return (
+      <div className="auth-screen">
+        <div className="auth-card">
+          <h2>FOG MODE</h2>
+          <p>Checking your session...</p>
+        </div>
+      </div>
+    );
+  }
+
+  if (!token || !currentUser) {
+    return (
+      <div className="auth-screen">
+        <div className="auth-card">
+          <div className="auth-brand">🌫️</div>
+          <h1>FOG MODE</h1>
+          <p className="auth-subtitle">
+            SMART RAIL PROTECTION
+          </p>
+
+          <div className="auth-tabs">
+            <button
+              type="button"
+              className={
+                authMode === "login" ? "selected" : ""
+              }
+              onClick={() => {
+                setAuthMode("login");
+                setAuthError("");
+              }}
+            >
+              Login
+            </button>
+
+            <button
+              type="button"
+              className={
+                authMode === "register" ? "selected" : ""
+              }
+              onClick={() => {
+                setAuthMode("register");
+                setAuthError("");
+              }}
+            >
+              Register
+            </button>
+          </div>
+
+          <h2>
+            {authMode === "login"
+              ? "Welcome back"
+              : "Create your account"}
+          </h2>
+
+          <p className="auth-description">
+            {authMode === "login"
+              ? "Log in to protect your railway connections."
+              : "Create your personal Fog Mode account."}
+          </p>
+
+          <form onSubmit={handleAuth}>
+            {authMode === "register" && (
+              <label>
+                Full name
+                <input
+                  type="text"
+                  value={authName}
+                  onChange={(e) =>
+                    setAuthName(e.target.value)
+                  }
+                  placeholder="Enter your name"
+                  minLength={2}
+                  maxLength={100}
+                  required
+                />
+              </label>
+            )}
+
+            <label>
+              Email address
+              <input
+                type="email"
+                value={authEmail}
+                onChange={(e) =>
+                  setAuthEmail(e.target.value)
+                }
+                placeholder="Enter your email"
+                autoComplete="email"
+                required
+              />
+            </label>
+
+            <label>
+              Password
+              <input
+                type="password"
+                value={authPassword}
+                onChange={(e) =>
+                  setAuthPassword(e.target.value)
+                }
+                placeholder="Enter your password"
+                autoComplete={
+                  authMode === "login"
+                    ? "current-password"
+                    : "new-password"
+                }
+                minLength={
+                  authMode === "register" ? 8 : 1
+                }
+                maxLength={128}
+                required
+              />
+            </label>
+
+            {authError && (
+              <div className="auth-error">
+                {authError}
+              </div>
+            )}
+
+            <button
+              type="submit"
+              className="auth-submit"
+              disabled={authLoading}
+            >
+              {authLoading
+                ? "Please wait..."
+                : authMode === "login"
+                  ? "Login to Fog Mode"
+                  : "Create Account"}
+            </button>
+          </form>
+
+          <p className="auth-switch">
+            {authMode === "login"
+              ? "Don't have an account?"
+              : "Already have an account?"}
+
+            <button
+              type="button"
+              onClick={() => {
+                setAuthMode(
+                  authMode === "login"
+                    ? "register"
+                    : "login"
+                );
+                setAuthError("");
+              }}
+            >
+              {authMode === "login"
+                ? "Register"
+                : "Login"}
+            </button>
+          </p>
+        </div>
+      </div>
+    );
+  }
 
   // ==========================================
   // MAIN LAYOUT
@@ -1164,7 +1647,9 @@ function App() {
               <small>Backend API configured</small>
             </div>
           </div>
-          <div className="sidebar-footer">FOG MODE · WINTER 2026</div>
+          <div className="sidebar-footer">
+            FOG MODE · WINTER 2026
+          </div>
         </div>
       </aside>
 
@@ -1180,24 +1665,43 @@ function App() {
               className="theme-open-btn"
               onClick={() => setShowThemePicker(true)}
             >
-            Themes
+              Themes
             </button>
 
             <span className="live-indicator">
               <i /> SYSTEM ONLINE
             </span>
 
-            <div className="avatar">FM</div>
+            <div className="user-account">
+              <div className="user-info">
+                <strong>
+                  {currentUser?.name || "User"}
+                </strong>
+                <small>{currentUser?.email}</small>
+              </div>
+
+              <button
+                className="logout-btn"
+                onClick={logout}
+                title="Log out"
+              >
+                ↪ Logout
+              </button>
+            </div>
           </div>
         </header>
 
         <main className="main-content">
           {message && (
-            <div className="message">✓ {message}</div>
+            <div className="message">
+              ✓ {message}
+            </div>
           )}
 
           {error && (
-            <div className="error-message">⚠ {error}</div>
+            <div className="error-message">
+              ⚠ {error}
+            </div>
           )}
 
           {activeView === "dashboard" && renderDashboard()}
@@ -1207,7 +1711,9 @@ function App() {
 
           <footer className="page-footer">
             <span>FOG MODE</span>
-            <span>SMARTER CONNECTIONS · SAFER JOURNEYS</span>
+            <span>
+              SMARTER CONNECTIONS · SAFER JOURNEYS
+            </span>
             <span>DEMO ENVIRONMENT</span>
           </footer>
         </main>

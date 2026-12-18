@@ -108,7 +108,11 @@ AWS_ENABLED=false
 AWS_REGION=ap-southeast-2
 DYNAMODB_TABLE=FogModeJourneys
 SNS_TOPIC_ARN=
+RAILRADAR_API_KEY=
+RAILRADAR_SECRET_ARN=
 ```
+
+For live train data, add your RailRadar API key to the backend `.env` only. Never add it to React/Vite variables. After creating a journey, test `GET /api/journeys/{journey_id}/live-status` and `POST /api/journeys/{journey_id}/refresh` from `/docs`.
 
 Do not share API keys or AWS credentials.
 

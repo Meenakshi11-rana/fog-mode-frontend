@@ -44,3 +44,6 @@ checker_package/
 
 # Local credentials
 dynamodb-key.json
+# Keep the actual Lambda entry point in source control
+!backend/lambda_function/
+!backend/lambda_function/**

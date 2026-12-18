@@ -24,6 +24,8 @@ Users can enter their train journey details, simulate possible delays, and check
 - Enter first train arrival and connecting train departure times.
 - Calculate the interchange buffer.
 - Simulate train delays.
+- Refresh first-train delay from RailRadar when configured.
+- Show whether journey data is schedule-only, simulated, or provider-sourced.
 - Assess connecting train risk.
 - Store journey details in a cloud database.
 - Access the application through a publicly hosted website.
@@ -51,7 +53,7 @@ Users can enter their train journey details, simulate possible delays, and check
 1. Users access Fog Mode through the AWS Amplify-hosted frontend.
 2. The React application sends API requests to AWS Lambda.
 3. AWS Lambda runs the FastAPI backend.
-4. The backend calculates train connection risk based on journey timing and simulated delays.
+4. The backend calculates connection risk using scheduled timings, simulated delays, or the latest first-train delay fetched from RailRadar when configured.
 5. Journey information is stored in Amazon DynamoDB.
 6. The frontend displays the updated journey and risk status.
 
@@ -100,9 +102,9 @@ npm run dev
 
 ## 🔮 Future Enhancements
 
-- Integration with real-time railway information.
+- Live departure status for the connecting train and timetable-backed alternative services.
 - Live weather and fog condition integration.
-- AI-powered train delay predictions.
+- Validated predictive delay modelling using historical train data and weather/visibility signals.
 - Passenger notifications and alternative journey suggestions.
 - Support for multiple connecting trains.
 

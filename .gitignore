@@ -22,3 +22,25 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# Environment secrets
+.env
+.env.*
+!.env.example
+
+# AWS deployment files
+checker_deploy_railradar/
+checker_deploy/
+lambda_package/
+lambda_function/
+checker_package/
+*.zip
+
+# Local credentials
+dynamodb-key.json

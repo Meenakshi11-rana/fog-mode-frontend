@@ -228,6 +228,31 @@ function App() {
       // Continue if browser storage is unavailable.
     }
   }, [themeName]);
+  useEffect(() => {
+  if (!journey?.journey_id) return;
+
+  const sendHeartbeat = () => {
+    if (document.visibilityState !== "visible") return;
+
+    fetch(
+      `${API}/api/journeys/${journey.journey_id}/heartbeat`,
+      { method: "POST" }
+    ).catch((err) => {
+      console.error("Heartbeat failed:", err);
+    });
+  };
+
+  sendHeartbeat();
+
+  const interval = setInterval(sendHeartbeat, 2 * 60 * 1000);
+
+  document.addEventListener("visibilitychange", sendHeartbeat);
+
+  return () => {
+    clearInterval(interval);
+    document.removeEventListener("visibilitychange", sendHeartbeat);
+  };
+}, [journey?.journey_id]);
 
   const update = (e) => {
     setForm((prev) => ({
